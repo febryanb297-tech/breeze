@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak, Lokasi & FAQ – Breeze Cafe & Roastery</title>
+    <meta name="description" content="Informasi lokasi lengkap, rute transportasi, kontak resmi WhatsApp, dan tanya jawab (FAQ) fasilitas Breeze Cafe & Roastery di perbukitan sejuk.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        breeze: {
+                            50: '#faf7f2',
+                            100: '#f4ede2',
+                            200: '#e8dbca',
+                            300: '#d7c2a7',
+                            400: '#c3a382',
+                            500: '#b08864',
+                            600: '#9d7354',
+                            700: '#7e5a43',
+                            800: '#644838',
+                            900: '#4e382d',
+                            950: '#2f2018',
+                        },
+                        espresso: '#1a1412',
+                        crema: '#dfd2c4'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .glass-header {
+            background: rgba(26, 20, 18, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .hero-pattern {
+            background-color: #1a1412;
+            background-image: radial-gradient(rgba(195, 163, 130, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .faq-item-active .faq-answer {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+        .faq-item-active .faq-chevron {
+            transform: rotate(180deg);
+            color: #7e5a43;
+        }
+    </style>
+</head>
+<body class="bg-breeze-50 text-espresso font-sans antialiased selection:bg-breeze-400 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar (Normal Flow) -->
+    <div id="announcementBar" class="relative z-20 bg-breeze-900 text-breeze-100 text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 border-b border-white/10">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Breeze Cafe &amp; Roastery Buka Setiap Hari (08.00 - 22.00 WIB) · Parkir Luas &amp; Ramah Kursi Roda</span>
+    </div>
+
+    <!-- Navigation Header (Normal Document Flow) -->
+    <header id="navbar" class="relative z-30 w-full bg-espresso py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="glass-header border border-white/10 rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-2xl">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-breeze-500/20 border border-breeze-400/30 flex items-center justify-center text-breeze-300 group-hover:scale-105 transition-transform">
+                        <i data-lucide="coffee" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl tracking-wider text-white">breeze</span>
+                        <span class="text-[9px] uppercase tracking-widest text-breeze-300 font-semibold -mt-1">Cafe &amp; Roastery</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-breeze-100/90">
+                    <a href="index.html" class="hover:text-breeze-300 transition-colors">HOME</a>
+                    <a href="about.html" class="hover:text-breeze-300 transition-colors">ABOUT</a>
+                    <a href="menu.html" class="hover:text-breeze-300 transition-colors">MENU</a>
+                    <a href="index.html#video" class="hover:text-breeze-300 transition-colors">VIDEO</a>
+                    <a href="contact.html" class="text-breeze-300 font-bold border-b-2 border-breeze-400 pb-0.5">CONTACT &amp; FAQ</a>
+                </div>
+
+                <!-- Right Action Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button type="button" data-open-cart aria-label="Buka Keranjang Belanja" class="relative flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition-all duration-200">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 text-breeze-300"></i>
+                        <span>Keranjang</span>
+                        <span class="cart-badge-count hidden min-w-[20px] h-5 px-1.5 rounded-full bg-breeze-500 text-white text-[10px] font-bold items-center justify-center">0</span>
+                    </button>
+                    <a href="https://wa.me/6289528935587?text=Halo%20Breeze%20Cafe,%20saya%20ingin%20tanya%20informasi%20lokasi" 
+                       target="_blank" 
+                       class="flex items-center gap-2 bg-breeze-500 hover:bg-breeze-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>WhatsApp Kasir</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Actions (Cart + Hamburger) -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button type="button" data-open-cart aria-label="Buka Keranjang Belanja" class="relative text-breeze-200 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span class="cart-badge-count hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-breeze-500 text-white text-[10px] font-bold items-center justify-center">0</span>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="text-breeze-200 hover:text-white p-1.5 focus:outline-none">
+                        <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="closeIcon" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileDrawer" class="hidden md:hidden max-w-7xl mx-auto px-4 mt-2">
+            <div class="glass-header border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 text-breeze-100 font-medium text-sm">
+                <a href="index.html" class="py-2 border-b border-white/5 hover:text-breeze-300">HOME</a>
+                <a href="about.html" class="py-2 border-b border-white/5 hover:text-breeze-300">ABOUT</a>
+                <a href="menu.html" class="py-2 border-b border-white/5 hover:text-breeze-300">MENU</a>
+                <a href="index.html#video" class="py-2 border-b border-white/5 hover:text-breeze-300">VIDEO ROASTERY</a>
+                <a href="contact.html" class="py-2 border-b border-white/5 text-breeze-300 font-bold">CONTACT &amp; FAQ (Aktif)</a>
+                <a href="https://wa.me/6289528935587?text=Halo%20Breeze%20Cafe" target="_blank" class="mt-2 flex items-center justify-center gap-2 bg-emerald-600 text-white py-2.5 rounded-xl font-semibold text-xs">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Chat WhatsApp Kami</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO HEADER: CONTACT & LOCATION -->
+    <section class="relative bg-espresso text-white pt-16 pb-20 px-4 overflow-hidden hero-pattern">
+        <div class="absolute inset-0 opacity-20 mix-blend-luminosity">
+            <img src="https://images.unsplash.com/photo-1736606355698-5efdb410fe93?auto=format&fit=crop&w=1920&q=80" alt="Cafe Mountain View" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-espresso/80 via-espresso/95 to-espresso"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            <!-- Breadcrumbs -->
+            <nav class="flex items-center justify-center gap-2 text-xs text-breeze-300/80 mb-6 font-medium">
+                <a href="index.html" class="hover:text-white transition-colors">Beranda</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-white">Kontak, Lokasi & FAQ</span>
+            </nav>
+
+            <div class="inline-flex items-center gap-2 bg-breeze-500/20 border border-breeze-400/30 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider text-breeze-300 mb-6 uppercase">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Get In Touch & Visit Us</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight leading-tight">
+                Pintu Kami Selalu Terbuka,<br>
+                <span class="text-breeze-300 italic font-serif">Menyambut Kehadiran Anda.</span>
+            </h1>
+
+            <p class="text-breeze-200/90 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                Temukan rute tercepat menuju lokasi kafe, hubungi tim kami untuk kemitraan biji kopi atau paket acara khusus, serta pelajari fasilitas lengkap yang kami sediakan.
+            </p>
+
+            <!-- Quick Contact Channels Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto pt-6 border-t border-white/10 text-left">
+                <!-- Channel 1 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5 hover:bg-white/10 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-breeze-500/20 text-breeze-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] uppercase font-bold text-breeze-300 tracking-wider">Alamat Kafe</div>
+                        <div class="text-xs font-semibold text-white mt-0.5 line-clamp-2">Jl. Breeze Highland No. 12, Puncak Sejuk</div>
+                    </div>
+                </div>
+
+                <!-- Channel 2 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5 hover:bg-white/10 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">WhatsApp Kasir</div>
+                        <div class="text-xs font-semibold text-white mt-0.5">+62 895-2893-5587</div>
+                    </div>
+                </div>
+
+                <!-- Channel 3 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5 hover:bg-white/10 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] uppercase font-bold text-blue-400 tracking-wider">Email Resmi</div>
+                        <div class="text-xs font-semibold text-white mt-0.5">hello@breezecafe.id</div>
+                    </div>
+                </div>
+
+                <!-- Channel 4 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5 hover:bg-white/10 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] uppercase font-bold text-amber-400 tracking-wider">Jam Operasional</div>
+                        <div class="text-xs font-semibold text-white mt-0.5">08:00 – 22:00 WIB (Setiap Hari)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE CONTACT FORM & DIRECT CHANNELS -->
+    <section class="py-16 sm:py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Inquiries & Assistance Channels (Cols 5) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-breeze-600 text-xs font-bold uppercase tracking-widest bg-breeze-100 px-3.5 py-1 rounded-full mb-3">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Layanan Pelanggan & Kemitraan</span>
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mb-3 leading-tight">
+                            Ada yang Bisa Kami Bantu?
+                        </h2>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Kami selalu terbuka untuk berdiskusi—baik itu seputar pasokan biji kopi sangrai untuk bisnis Anda, perencanaan acara perayaan keluarga, maupun masukan berharga demi kenyamanan Anda.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Card 1: B2B Wholesale -->
+                        <div class="bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-breeze-200 text-breeze-800 flex items-center justify-center">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-espresso">Kerjasama B2B & Pasokan Biji Kopi</h4>
+                            </div>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Pasokan biji kopi specialty grade (*single origin & house blend*) rutin untuk kafe, hotel, restoran, atau kantor dengan harga grosir kompetitif.
+                            </p>
+                            <a href="https://wa.me/6289528935587?text=Halo%20Breeze%20Roastery,%20saya%20tertarik%20kerjasama%20B2B%20wholesale%20biji%20kopi" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-breeze-700 hover:text-breeze-900 mt-2">
+                                <span>Hubungi Tim Wholesale B2B</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+
+                        <!-- Card 2: Events & Community -->
+                        <div class="bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-breeze-200 text-breeze-800 flex items-center justify-center">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-espresso">Private Gathering &amp; Event Komunitas</h4>
+                            </div>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Dukungan paket kopi dan pastry untuk gathering komunitas, arisan, workshop seduh kopi manual, atau reuni intim di Breeze.
+                            </p>
+                            <a href="menu.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-breeze-700 hover:text-breeze-900 mt-2">
+                                <span>Lihat Paket Menu &amp; Hidangan</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+
+                        <!-- Card 3: Feedback & Care -->
+                        <div class="bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-breeze-200 text-breeze-800 flex items-center justify-center">
+                                    <i data-lucide="heart" class="w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-espresso">Kritik & Masukan Pengunjung</h4>
+                            </div>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Pengalaman Anda adalah prioritas nomor satu kami. Setiap masukan rasa makanan, minuman, dan keramahan staf dibaca langsung oleh tim manajemen.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Contact Form (Cols 7) -->
+                <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-breeze-200/80 shadow-xl space-y-6">
+                    <div class="flex items-center justify-between pb-3 border-b border-breeze-100">
+                        <div>
+                            <span class="text-xs font-bold text-breeze-600 uppercase tracking-wider block">Kirim Pesan Cepat</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Formulir Pesan & Tanya Jawab</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-breeze-100 flex items-center justify-center text-breeze-700">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <form id="contactInquiryForm" class="space-y-4">
+                        <!-- Subject Category -->
+                        <div>
+                            <label for="contactCategory" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                                Kategori Keperluan *
+                            </label>
+                            <select id="contactCategory" required class="w-full bg-breeze-50 border border-breeze-200 text-espresso text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-breeze-500 font-medium">
+                                <option value="Pertanyaan Umum">Pertanyaan Umum Seputar Kafe & Fasilitas</option>
+                                <option value="Kemitraan B2B Biji Kopi">Kerjasama B2B / Pembelian Grosir Biji Kopi Sangrai</option>
+                                <option value="Sewa Event & Photoshoot">Sewa Tempat Acara / Photoshoot Komersial</option>
+                                <option value="Kritik & Saran Layanan">Kritik & Saran Pelayanan</option>
+                            </select>
+                        </div>
+
+                        <!-- Name & WhatsApp -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contactName" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                                    Nama Lengkap *
+                                </label>
+                                <input type="text" id="contactName" required placeholder="Nama Anda..." class="w-full bg-breeze-50 border border-breeze-200 text-espresso text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-breeze-500">
+                            </div>
+                            <div>
+                                <label for="contactPhone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                                    Nomor WhatsApp *
+                                </label>
+                                <input type="tel" id="contactPhone" required placeholder="08123456789" class="w-full bg-breeze-50 border border-breeze-200 text-espresso text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-breeze-500">
+                            </div>
+                        </div>
+
+                        <!-- Email & Subject -->
+                        <div>
+                            <label for="contactEmail" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                                Alamat Email (Opsional)
+                            </label>
+                            <input type="email" id="contactEmail" placeholder="nama@email.com" class="w-full bg-breeze-50 border border-breeze-200 text-espresso text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-breeze-500">
+                        </div>
+
+                        <!-- Message Body -->
+                        <div>
+                            <label for="contactMessage" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                                Isi Pesan / Detail Kebutuhan *
+                            </label>
+                            <textarea id="contactMessage" required rows="4" placeholder="Tuliskan pertanyaan, rencana event, atau kebutuhan biji kopi Anda secara rinci di sini..." class="w-full bg-breeze-50 border border-breeze-200 text-espresso text-xs sm:text-sm rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-breeze-500"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-breeze-700 hover:bg-breeze-800 text-white font-bold text-sm sm:text-base py-3.5 rounded-2xl shadow-lg shadow-breeze-700/20 flex items-center justify-center gap-2.5 transition-all hover:scale-[1.01] active:scale-[0.99]">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Pesan ke WhatsApp Resmi Breeze</span>
+                            </button>
+                            <p class="text-[11px] text-gray-400 text-center mt-2.5">
+                                Pesan Anda akan langsung diteruskan ke staf customer relations kami dengan respon maksimal 15 menit pada jam kerja.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: MAP, DIRECTIONS & PARKING GUIDE -->
+    <section class="py-20 bg-breeze-100/50 border-y border-breeze-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 text-breeze-700 text-xs font-bold uppercase tracking-widest bg-breeze-200/70 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                    <span>Panduan Akses & Navigasi</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Menuju ke Breeze Cafe & Roastery
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    Terletak di kawasan perbukitan yang asri dan sejuk. Jalan aspal lebar dua arah yang mudah dilalui oleh mobil keluarga maupun rombongan bus mikro.
+                </p>
+            </div>
+
+            <!-- Map View Container -->
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-breeze-200 bg-espresso text-white mb-12">
+                <div class="relative h-72 sm:h-96 w-full">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80" alt="Rute Menuju Breeze Cafe" class="w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-10">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-bold uppercase tracking-wider mb-2">
+                                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                                    <span>Google Maps Direction</span>
+                                </span>
+                                <h3 class="font-serif font-bold text-2xl sm:text-3xl text-white">Breeze Cafe & Roastery Puncak</h3>
+                                <p class="text-xs sm:text-sm text-breeze-200/80 max-w-xl mt-1">
+                                    Jl. Breeze Highland No. 12, Puncak Sejuk, Jawa Barat (Ketinggian 1.200 MDPL).
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                                <button type="button" id="copyAddressBtn" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-3 rounded-xl border border-white/20 transition-all flex items-center gap-2">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span id="copyAddressText">Salin Alamat</span>
+                                </button>
+                                <a href="https://maps.google.com/?q=Breeze+Cafe+Roastery" target="_blank" class="bg-breeze-500 hover:bg-breeze-600 text-white font-bold text-xs sm:text-sm py-3 px-6 rounded-xl shadow-lg transition-transform hover:scale-105 flex items-center gap-2">
+                                    <i data-lucide="map" class="w-4 h-4"></i>
+                                    <span>Buka Rute Google Maps</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Transportation & Parking Guide Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Guide 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-breeze-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-xl bg-breeze-100 text-breeze-800 flex items-center justify-center mb-4">
+                        <i data-lucide="car" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif font-bold text-base text-espresso mb-1.5">Parkir Mobil & Motor</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Area parkir berkapasitas 35 mobil dan 50+ motor dengan permukaan paving blok rata, penerangan malam hari, dan penjagaan satpam 24 jam.
+                    </p>
+                </div>
+
+                <!-- Guide 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-breeze-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
+                        <i data-lucide="flag" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif font-bold text-base text-espresso mb-1.5">Patokan / Landmark</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Terletak 500 meter setelah Gerbang Kebun Teh Lestari di sisi kanan jalan. Terlihat plang kayu mahoni bertuliskan <em>Breeze Roastery</em>.
+                    </p>
+                </div>
+
+                <!-- Guide 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-breeze-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center mb-4">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif font-bold text-base text-espresso mb-1.5">Transportasi Online</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Titik jemput dan antar Grab / Gojek tepat berada di lobby kafe. Akses sinyal seluler 4G seluruh provider stabil untuk memesan armada pulang.
+                    </p>
+                </div>
+
+                <!-- Guide 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-breeze-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4">
+                        <i data-lucide="accessibility" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif font-bold text-base text-espresso mb-1.5">Aksesibilitas Difabel</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Dilengkapi jalur *ramp* landai untuk kursi roda dan kereta bayi (*stroller*), serta toilet khusus difabel yang bersih dan luas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE FAQ ACCORDION -->
+    <section class="py-20 bg-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-1.5 text-breeze-600 text-xs font-bold uppercase tracking-widest bg-breeze-100 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                    <span>Frequently Asked Questions</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mb-3">
+                    Pertanyaan yang Sering Diajukan (FAQ)
+                </h2>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Segala hal yang perlu Anda ketahui sebelum berkunjung ke Breeze Cafe & Roastery:
+                </p>
+            </div>
+
+            <!-- Accordion Group -->
+            <div class="space-y-4" id="faqAccordion">
+                
+                <!-- FAQ 1 -->
+                <div class="faq-item faq-item-active bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 transition-all">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-serif font-bold text-base sm:text-lg text-espresso">Apakah ada tiket masuk untuk berkunjung ke Breeze Cafe?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer overflow-hidden transition-all duration-300 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p>Tidak ada tiket masuk sama sekali (*free entry*). Pengunjung cukup memesan hidangan minuman kopi, non-kopi, atau makanan yang tersedia di kasir. Anda bebas menikmati seluruh sudut pemandangan taman pinus dan area perbukitan sejuk tanpa biaya tambahan.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 transition-all">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-serif font-bold text-base sm:text-lg text-espresso">Metode pembayaran apa saja yang diterima?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 opacity-0 overflow-hidden transition-all duration-300 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p>Kami menerima berbagai metode transaksi non-tunai modern: <strong>QRIS</strong> (BCA, Mandiri, BRI, BNI, GoPay, OVO, ShopeePay, DANA), kartu debit & kredit berlogo Visa/Mastercard, serta pembayaran tunai (*cash*).</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 transition-all">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-serif font-bold text-base sm:text-lg text-espresso">Apakah kafe ini ramah hewan peliharaan (pet-friendly)?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 opacity-0 overflow-hidden transition-all duration-300 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p>Tentu saja! Area <strong>Outdoor Pine Garden</strong> kami sangat ramah anjing dan kucing (*pet-friendly*). Demi kenyamanan bersama, kami mohon agar anabul tetap mengenakan tali penuntun (*leash*) dan pemilik menjaga kebersihan di area taman.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 transition-all">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-serif font-bold text-base sm:text-lg text-espresso">Apakah tersedia musholla dan tempat wudhu yang layak?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 opacity-0 overflow-hidden transition-all duration-300 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p>Ya, kami menyediakan fasilitas musholla yang luas, bersih, dan berpendingin udara (AC) lengkap dengan sajadah, sarung, mukena bersih, serta tempat wudhu terpisah antara pria dan wanita.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 transition-all">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-serif font-bold text-base sm:text-lg text-espresso">Apakah cocok untuk Work From Cafe (WFC) seharian?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 opacity-0 overflow-hidden transition-all duration-300 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p>Sangat cocok! Kami memiliki area <em>Silent Co-working Corner</em> dan meja bar panjang yang dilengkapi stopkontak di setiap titik duduk, kursi ergonomis, serta koneksi Wi-Fi berkecepatan 100 Mbps dengan backup genset otomatis.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 transition-all">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-serif font-bold text-base sm:text-lg text-espresso">Bagaimana aturan sesi foto profesional atau photoshoot produk?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 opacity-0 overflow-hidden transition-all duration-300 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p>Foto atau video menggunakan kamera ponsel pribadi diperbolehkan secara gratis tanpa izin khusus. Untuk pemotretan profesional menggunakan kamera DSLR, pencahayaan tambahan (<em>lighting/softbox</em>), sesi pre-wedding, atau katalog komersial, silakan hubungi admin kasir kami untuk konfirmasi jadwal dan paket sewa spot agar tidak mengganggu kenyamanan pengunjung lainnya.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="faq-item bg-breeze-50 border border-breeze-200/80 rounded-2xl p-5 transition-all">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-serif font-bold text-base sm:text-lg text-espresso">Apakah pengunjung bisa membeli biji kopi untuk diseduh di rumah?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 opacity-0 overflow-hidden transition-all duration-300 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p>Tentu! Seluruh varian biji kopi nusantara kami (*Aceh Gayo Wine, Bali Kintamani, Flores Bajawa, dan Toraja Sapan*) tersedia dalam kemasan 200g, 500g, dan 1kg. Anda bisa membelinya dalam bentuk biji utuh (*whole beans*) atau minta digilingkan langsung di bar sesuai alat seduh Anda di rumah (V60, French Press, Aeropress, atau Mokapot) tanpa biaya giling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-espresso text-breeze-100/90 pt-16 pb-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Col 1: Identity & Story -->
+                <div class="space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-breeze-500/20 border border-breeze-400/30 flex items-center justify-center text-breeze-300">
+                            <i data-lucide="coffee" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-xl tracking-wider text-white">breeze</span>
+                            <span class="text-[9px] uppercase tracking-widest text-breeze-300 font-semibold -mt-1">Cafe & Roastery</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Roastery biji kopi specialty dan kafe berudara sejuk. Menyajikan kenyamanan santai dan transparansi informasi bagi seluruh penikmat kopi.
+                    </p>
+                    <div class="flex items-center gap-3 text-breeze-300">
+                        <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/6289528935587" target="_blank" aria-label="WhatsApp" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-white font-bold text-base">Halaman Kami</h4>
+                    <ul class="text-xs space-y-2.5">
+                        <li><a href="index.html" class="hover:text-breeze-300 transition-colors">Beranda Utama</a></li>
+                        <li><a href="about.html" class="hover:text-breeze-300 transition-colors">Tentang &amp; Cerita Roastery</a></li>
+                        <li><a href="menu.html" class="hover:text-breeze-300 transition-colors">Daftar Menu &amp; Harga</a></li>
+                        <li><a href="index.html#video" class="hover:text-breeze-300 transition-colors">Video Roastery</a></li>
+                        <li><a href="contact.html" class="text-breeze-300 font-bold">Kontak, Lokasi &amp; FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Operational Info -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-white font-bold text-base">Jam Operasional</h4>
+                    <ul class="text-xs space-y-2 text-breeze-200/80">
+                        <li class="flex justify-between pb-1 border-b border-white/5">
+                            <span>Senin – Jumat:</span>
+                            <span class="font-medium text-white">08:00 – 22:00 WIB</span>
+                        </li>
+                        <li class="flex justify-between pb-1 border-b border-white/5">
+                            <span>Sabtu – Minggu:</span>
+                            <span class="font-medium text-white">07:00 – 23:00 WIB</span>
+                        </li>
+                        <li class="text-[11px] text-breeze-300 pt-1">
+                            *Dapur hidangan berat buka hingga 21:00 WIB
+                        </li>
+                    </ul>
+                    <div class="pt-2">
+                        <span class="text-[11px] text-breeze-300/80 block">Alamat Kafe:</span>
+                        <p class="text-xs text-white">Jl. Breeze Highland No. 12, Puncak Sejuk, Jawa Barat</p>
+                    </div>
+                </div>
+
+                <!-- Col 4: Newsletter Subscription -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-white font-bold text-base">Warta Kafe</h4>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Dapatkan jadwal event seduh manual barista tamu (*guest brewer*) dan rilis biji kopi terbaru.
+                    </p>
+                    <form id="contactNewsletterForm" class="space-y-2">
+                        <div class="relative">
+                            <input type="email" 
+                                   id="contactNewsletterEmail" 
+                                   placeholder="Masukkan email Anda..." 
+                                   required
+                                   class="w-full bg-white/10 text-white placeholder-breeze-200/40 text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-breeze-400">
+                        </div>
+                        <button type="submit" class="w-full bg-breeze-500 hover:bg-breeze-600 text-white text-xs font-semibold py-2.5 rounded-xl transition-all shadow-md">
+                            Langganan Warta
+                        </button>
+                    </form>
+                    <div id="contactNewsletterFeedback" class="hidden text-xs text-emerald-400 pt-1 font-medium"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Legal Bar -->
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-breeze-200/60">
+                <div>
+                    &copy; <span id="currentYear">2026</span> Breeze Cafe &amp; Roastery. Hak Cipta Dilindungi.
+                </div>
+                <div class="flex flex-wrap items-center gap-6">
+                    <button type="button" id="openPrivacyBtn" class="hover:text-white transition-colors">Kebijakan Privasi</button>
+                    <button type="button" id="openTermsBtn" class="hover:text-white transition-colors">Ketentuan Layanan</button>
+                    <button type="button" id="inlineBackToTopBtn" class="inline-flex items-center gap-1.5 text-breeze-300 hover:text-white font-semibold transition-colors">
+                        <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        <span>Kembali ke Atas</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE PRIVACY POLICY MODAL -->
+    <div id="privacyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-espresso text-white border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button type="button" id="closePrivacyBtn" aria-label="Tutup Kebijakan Privasi" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-center gap-2 text-breeze-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>Kebijakan Privasi</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold mb-4">Privasi Informasi Kontak Anda</h3>
+            <div class="text-xs sm:text-sm text-breeze-200/80 space-y-3 leading-relaxed">
+                <p>1. Data nama, nomor WhatsApp, dan pesan yang Anda kirimkan hanya digunakan semata-mata untuk merespons pertanyaan atau keperluan kemitraan yang Anda ajukan.</p>
+                <p>2. Kami tidak pernah membagikan atau menyalahgunakan nomor telepon atau email Anda kepada pihak ketiga mana pun.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE TERMS OF SERVICE MODAL -->
+    <div id="termsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-espresso text-white border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button type="button" id="closeTermsBtn" aria-label="Tutup Syarat & Ketentuan" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-center gap-2 text-breeze-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>Syarat &amp; Ketentuan Layanan</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold mb-4">Ketentuan Kunjungan &amp; Fasilitas</h3>
+            <div class="text-xs sm:text-sm text-breeze-200/80 space-y-3 leading-relaxed">
+                <p>1. Pengunjung diperkenankan menggunakan fasilitas stopkontak, Wi-Fi, dan area outdoor secara bebas dengan menjaga ketertiban bersama.</p>
+                <p>2. Demi menjaga higienitas dan standar mutu racikan kami, dilarang membawa makanan dan minuman berat dari luar kafe.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla JS Scripts for Contact & FAQ Page -->
+    <script src="assets/data/menu-data.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/contact.js"></script>
+</body>
+</html>

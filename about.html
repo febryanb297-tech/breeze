@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami & Cerita Roastery – Breeze Cafe & Roastery</title>
+    <meta name="description" content="Kisah di balik Breeze Cafe & Roastery. Menghubungkan petani kopi specialty nusantara, proses sangrai teliti, dan ruang ketenangan di tengah kesejukan alam.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        breeze: {
+                            50: '#faf7f2',
+                            100: '#f4ede2',
+                            200: '#e8dbca',
+                            300: '#d7c2a7',
+                            400: '#c3a382',
+                            500: '#b08864',
+                            600: '#9d7354',
+                            700: '#7e5a43',
+                            800: '#644838',
+                            900: '#4e382d',
+                            950: '#2f2018',
+                        },
+                        espresso: '#1a1412',
+                        crema: '#dfd2c4'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .glass-header {
+            background: rgba(26, 20, 18, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .hero-pattern {
+            background-color: #1a1412;
+            background-image: radial-gradient(rgba(195, 163, 130, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .tab-btn-active {
+            background-color: #7e5a43;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(126, 90, 67, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-breeze-50 text-espresso font-sans antialiased selection:bg-breeze-400 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar (Normal Flow) -->
+    <div id="announcementBar" class="relative z-20 bg-breeze-900 text-breeze-100 text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 border-b border-white/10">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Breeze Roastery Buka Setiap Hari (08.00 - 22.00 WIB) · Menyediakan Kemasan Biji Kopi Sangrai Segar</span>
+    </div>
+
+    <!-- Navigation Header (Normal Document Flow) -->
+    <header id="navbar" class="relative z-30 w-full bg-espresso py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="glass-header border border-white/10 rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-2xl">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-breeze-500/20 border border-breeze-400/30 flex items-center justify-center text-breeze-300 group-hover:scale-105 transition-transform">
+                        <i data-lucide="coffee" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl tracking-wider text-white">breeze</span>
+                        <span class="text-[9px] uppercase tracking-widest text-breeze-300 font-semibold -mt-1">Cafe &amp; Roastery</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-breeze-100/90">
+                    <a href="index.html" class="hover:text-breeze-300 transition-colors">HOME</a>
+                    <a href="about.html" class="text-breeze-300 font-bold border-b-2 border-breeze-400 pb-0.5">ABOUT</a>
+                    <a href="menu.html" class="hover:text-breeze-300 transition-colors">MENU</a>
+                    <a href="index.html#video" class="hover:text-breeze-300 transition-colors">VIDEO</a>
+                    <a href="contact.html" class="hover:text-breeze-300 transition-colors">CONTACT &amp; FAQ</a>
+                </div>
+
+                <!-- Right Action Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button type="button" data-open-cart aria-label="Buka Keranjang Belanja" class="relative flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition-all duration-200">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 text-breeze-300"></i>
+                        <span>Keranjang</span>
+                        <span class="cart-badge-count hidden min-w-[20px] h-5 px-1.5 rounded-full bg-breeze-500 text-white text-[10px] font-bold items-center justify-center">0</span>
+                    </button>
+                    <a href="https://wa.me/6289528935587?text=Halo%20Breeze%20Roastery,%20saya%20tertarik%20tanya%20biji%20kopi%20sangrai" 
+                       target="_blank" 
+                       class="flex items-center gap-2 bg-breeze-500 hover:bg-breeze-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>Hubungi Roastery</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Actions (Cart + Hamburger) -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button type="button" data-open-cart aria-label="Buka Keranjang Belanja" class="relative text-breeze-200 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span class="cart-badge-count hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-breeze-500 text-white text-[10px] font-bold items-center justify-center">0</span>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="text-breeze-200 hover:text-white p-1.5 focus:outline-none">
+                        <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="closeIcon" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileDrawer" class="hidden md:hidden max-w-7xl mx-auto px-4 mt-2">
+            <div class="glass-header border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 text-breeze-100 font-medium text-sm">
+                <a href="index.html" class="py-2 border-b border-white/5 hover:text-breeze-300">HOME</a>
+                <a href="about.html" class="py-2 border-b border-white/5 text-breeze-300 font-bold">ABOUT (Aktif)</a>
+                <a href="menu.html" class="py-2 border-b border-white/5 hover:text-breeze-300">MENU</a>
+                <a href="index.html#video" class="py-2 border-b border-white/5 hover:text-breeze-300">VIDEO ROASTERY</a>
+                <a href="contact.html" class="py-2 border-b border-white/5 hover:text-breeze-300">CONTACT &amp; FAQ</a>
+                <a href="https://wa.me/6289528935587?text=Halo%20Breeze%20Roastery" target="_blank" class="mt-2 flex items-center justify-center gap-2 bg-emerald-600 text-white py-2.5 rounded-xl font-semibold text-xs">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp Kami</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO HEADER: THE ROASTERY STORY -->
+    <section class="relative bg-espresso text-white pt-16 pb-24 px-4 overflow-hidden hero-pattern">
+        <!-- Background Ambient Image with Gradient -->
+        <div class="absolute inset-0 opacity-25 mix-blend-luminosity">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1920&q=80" alt="Roastery Ambiance" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-espresso/80 via-espresso/95 to-espresso"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            <!-- Breadcrumbs -->
+            <nav class="flex items-center justify-center gap-2 text-xs text-breeze-300/80 mb-6 font-medium">
+                <a href="index.html" class="hover:text-white transition-colors">Beranda</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-white">Tentang Kami & Cerita Roastery</span>
+            </nav>
+
+            <div class="inline-flex items-center gap-2 bg-breeze-500/20 border border-breeze-400/30 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider text-breeze-300 mb-6 uppercase">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Our Heritage, Craft & Philosophy</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight leading-tight">
+                Dari Tanah Kebun Nusantara &amp; Dunia,<br>
+                <span class="text-breeze-300 italic font-serif">Lahir di Secangkir Ketenangan.</span>
+            </h1>
+
+            <p class="text-breeze-200/90 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-10">
+                Breeze mengkurasi biji kopi <em>specialty</em> pilihan dari lereng pegunungan Indonesia hingga kawasan kopi ternama dunia. Melalui kemitraan langsung dengan petani lokal dan importir terpercaya, kami berkomitmen menjaga kemurnian karakter terroir serta keharuman rasa otentik dari setiap daerah asal.
+            </p>
+
+            <!-- Key Milestones Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-4 border-t border-white/10 text-center">
+                <div class="p-3">
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-white mb-0.5">2024</div>
+                    <div class="text-[11px] sm:text-xs text-breeze-300/80 font-medium">Tahun Berdiri</div>
+                </div>
+                <div class="p-3">
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-white mb-0.5">10</div>
+                    <div class="text-[11px] sm:text-xs text-breeze-300/80 font-medium">Origin Nusantara &amp; Global</div>
+                </div>
+                <div class="p-3">
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-white mb-0.5">1.200+</div>
+                    <div class="text-[11px] sm:text-xs text-breeze-300/80 font-medium">MDPL Ketinggian Kafe</div>
+                </div>
+                <div class="p-3">
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-white mb-0.5">86+</div>
+                    <div class="text-[11px] sm:text-xs text-breeze-300/80 font-medium">SCA Cupping Score</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: THE ORIGIN STORY & MEANING OF 'BREEZE' -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Visual Narrative Image Stack -->
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-breeze-200">
+                        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1000&q=80" alt="Breeze Cafe Interior & Roasting" class="w-full h-[450px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <span class="inline-block bg-breeze-600/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                                Artisan Roastery Bar
+                            </span>
+                            <p class="font-serif text-lg font-medium leading-snug">
+                                "Kami menyangrai biji kopi dalam jumlah kecil (small-batch) untuk memastikan setiap aroma terroir terpancar murni."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge Card -->
+                    <div class="hidden sm:flex absolute -bottom-8 -right-6 bg-breeze-900 text-white p-5 rounded-2xl shadow-2xl border border-white/10 items-center gap-4 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-breeze-500/30 flex items-center justify-center text-breeze-300 shrink-0">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-breeze-200 uppercase tracking-wider">Direct &amp; Curated Sourcing</div>
+                            <div class="text-xs text-breeze-100/80 mt-0.5">Bermitra langsung bersama petani lokal Nusantara dan importir kopi specialty terpercaya.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narrative Text -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-breeze-100 text-breeze-800 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                        <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                        <span>Filosofi Sourcing &amp; Kurasi Breeze</span>
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+                        Menjaga Karakter Otentik Setiap Asal Biji Kopi.
+                    </h2>
+
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                        Di tengah ritme kehidupan urban yang serba cepat, banyak orang merindukan ruang untuk bernapas lega. <strong>Breeze</strong> hadir sebagai suaka rasa—tempat aroma biji kopi <em>specialty</em> yang baru disangrai berpadu dengan hembusan angin sejuk perbukitan.
+                    </p>
+
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                        Kami mengkurasi biji kopi berkualitas tinggi secara cermat: mulai dari bermitra langsung bersama kelompok tani dataran tinggi di Sumatera, Jawa Barat, Bali, Sulawesi, hingga NTT, serta menggandeng importir resmi terpercaya untuk menghadirkan micro-lot terbaik Ethiopia, Kolombia, Brasil, Kenya, dan Guatemala. Setiap origin disangrai dengan profil khusus demi mempertahankan identitas rasa aslinya.
+                    </p>
+
+                    <!-- 3 Core Tenets -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-breeze-50 p-4 rounded-2xl border border-breeze-200/60">
+                            <i data-lucide="compass" class="w-5 h-5 text-breeze-600 mb-2"></i>
+                            <h4 class="font-bold text-xs sm:text-sm text-espresso mb-1">Kurasi Specialty</h4>
+                            <p class="text-[11px] text-gray-500 leading-normal">100% single origin berkualitas tinggi dari Nusantara &amp; mancanegara.</p>
+                        </div>
+                        <div class="bg-breeze-50 p-4 rounded-2xl border border-breeze-200/60">
+                            <i data-lucide="flame" class="w-5 h-5 text-breeze-600 mb-2"></i>
+                            <h4 class="font-bold text-xs sm:text-sm text-espresso mb-1">Presisi Sangrai</h4>
+                            <p class="text-[11px] text-gray-500 leading-normal">Kurva suhu terukur untuk menonjolkan keaslian rasa tiap origin.</p>
+                        </div>
+                        <div class="bg-breeze-50 p-4 rounded-2xl border border-breeze-200/60">
+                            <i data-lucide="coffee" class="w-5 h-5 text-breeze-600 mb-2"></i>
+                            <h4 class="font-bold text-xs sm:text-sm text-espresso mb-1">Hospitality</h4>
+                            <p class="text-[11px] text-gray-500 leading-normal">Pelayanan hangat yang menghormati momen tenang Anda di setiap cangkir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1B: ORIGIN BIJI KOPI (INDONESIA & INTERNASIONAL) -->
+    <section id="coffee-origins" class="py-24 bg-breeze-50 border-t border-breeze-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-breeze-700 text-xs font-bold uppercase tracking-widest bg-breeze-200/70 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span>Origin Biji Kopi · Nusantara &amp; Internasional</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Peta Asal Biji Kopi Pilihan Kami
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    Jelajahi 10 origin kopi pilihan yang kami kurasi dan sangrai—dari keajaiban terroir vulkanik Nusantara hingga karakter klasik dan floral perkebunan terbaik dunia.
+                </p>
+            </div>
+
+            <!-- Filter Tabs (Semua / Nusantara / Internasional) -->
+            <div class="flex items-center justify-center gap-2.5 flex-wrap mb-4">
+                <button type="button" data-origin-filter="all" class="origin-filter-btn bg-breeze-700 text-white shadow-md px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200">
+                    Semua (<span id="originCountAll">10</span>)
+                </button>
+                <button type="button" data-origin-filter="nusantara" class="origin-filter-btn bg-white text-espresso border border-breeze-200 hover:bg-breeze-100 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200">
+                    🇮🇩 Nusantara (<span id="originCountNusantara">5</span>)
+                </button>
+                <button type="button" data-origin-filter="internasional" class="origin-filter-btn bg-white text-espresso border border-breeze-200 hover:bg-breeze-100 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200">
+                    🌍 Internasional (<span id="originCountInternasional">5</span>)
+                </button>
+            </div>
+
+            <div class="text-center mb-10">
+                <span id="coffeeOriginsCountStatus" class="text-xs font-medium text-gray-500">Menampilkan 10 origin pilihan · Nusantara &amp; Internasional</span>
+            </div>
+
+            <!-- Responsive Grid (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+            <div id="coffeeOriginsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Diisi dinamis oleh assets/js/coffee-origins-ui.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE NUSANTARA BEAN EXPLORER -->
+    <section class="py-24 bg-breeze-100/50 border-y border-breeze-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 text-breeze-700 text-xs font-bold uppercase tracking-widest bg-breeze-200/70 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <span>Nusantara Specialty Lineup</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Jelajahi Karakter Biji Kopi Kami
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    Setiap daerah di Indonesia memiliki tanah vulkanik, iklim mikro, dan metode pascapanen yang unik. Klik pada varian biji di bawah untuk melihat profil rasa dan skor cupping resminya:
+                </p>
+            </div>
+
+            <!-- Bean Selector Tabs (Vanilla JS) -->
+            <div class="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto pb-4 mb-10 no-scrollbar" id="beanTabsContainer">
+                <button type="button" data-bean="gayo" class="bean-tab-btn tab-btn-active px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                    <span>🏔️ Aceh Gayo Wine</span>
+                </button>
+                <button type="button" data-bean="kintamani" class="bean-tab-btn bg-white text-espresso border border-breeze-200 hover:bg-breeze-100 px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                    <span>🍊 Bali Kintamani Natural</span>
+                </button>
+                <button type="button" data-bean="bajawa" class="bean-tab-btn bg-white text-espresso border border-breeze-200 hover:bg-breeze-100 px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                    <span>🍯 Flores Bajawa Honey</span>
+                </button>
+                <button type="button" data-bean="toraja" class="bean-tab-btn bg-white text-espresso border border-breeze-200 hover:bg-breeze-100 px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                    <span>🌲 Toraja Sapan Washed</span>
+                </button>
+            </div>
+
+            <!-- Interactive Dynamic Bean Card Display -->
+            <div id="beanDisplayCard" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-breeze-200/80 transition-all duration-300">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Photo & Quick Badges (Cols 5) -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative h-80 sm:h-96 rounded-2xl overflow-hidden shadow-inner bg-breeze-100">
+                            <img id="beanImage" src="https://images.unsplash.com/photo-1604931904196-8e49ab6bf656?auto=format&fit=crop&w=800&q=80" alt="Aceh Gayo Wine" class="w-full h-full object-cover transition-opacity duration-300">
+                            <div class="absolute top-4 left-4">
+                                <span id="beanCuppingBadge" class="bg-espresso/90 backdrop-blur-md text-amber-300 border border-amber-400/30 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg">
+                                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                    <span>SCA Score: 87.5 (Specialty Grade)</span>
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 bg-espresso/85 backdrop-blur-md text-white p-3.5 rounded-xl border border-white/10 text-xs flex justify-between items-center">
+                                <div>
+                                    <div class="text-[10px] uppercase text-breeze-300 font-semibold">Elevasi Perkebunan</div>
+                                    <div id="beanElevation" class="font-bold text-sm">1.450 MDPL (Takengon)</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] uppercase text-breeze-300 font-semibold">Metode Pasca-Panen</div>
+                                    <div id="beanProcess" class="font-bold text-sm">Natural Extended Ferment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details & Sensory Bars (Cols 7) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span id="beanRegion" class="text-xs font-bold uppercase tracking-wider text-breeze-600">Dataran Tinggi Gayo, Aceh</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-breeze-400"></span>
+                                <span id="beanRoastLevel" class="text-xs text-gray-500 font-medium">Medium Light Roast</span>
+                            </div>
+                            <h3 id="beanTitle" class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2">
+                                Aceh Gayo Wine Process
+                            </h3>
+                            <p id="beanStory" class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                Ceri kopi matang difermentasi secara anaerobik selama 30 hari untuk menghasilkan profil rasa buah anggur gelap matang, sentuhan madu liar, dan aftertaste cokelat hitam yang kaya dan mewah.
+                            </p>
+                        </div>
+
+                        <!-- Flavor Notes Tags -->
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 flex items-center gap-1">
+                                <i data-lucide="tag" class="w-3.5 h-3.5 text-breeze-500"></i>
+                                <span>Dominan Flavor Notes:</span>
+                            </div>
+                            <div id="beanNotesContainer" class="flex flex-wrap gap-2">
+                                <span class="bg-breeze-100 text-breeze-900 border border-breeze-200 text-xs font-semibold px-3 py-1 rounded-lg">🍇 Blackcurrant & Winey</span>
+                                <span class="bg-breeze-100 text-breeze-900 border border-breeze-200 text-xs font-semibold px-3 py-1 rounded-lg">🍫 Dark Chocolate</span>
+                                <span class="bg-breeze-100 text-breeze-900 border border-breeze-200 text-xs font-semibold px-3 py-1 rounded-lg">🍯 Wild Honey</span>
+                                <span class="bg-breeze-100 text-breeze-900 border border-breeze-200 text-xs font-semibold px-3 py-1 rounded-lg">🫐 Dried Berries</span>
+                            </div>
+                        </div>
+
+                        <!-- Sensory Attribute Bars -->
+                        <div class="space-y-3 pt-2">
+                            <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Sensory Taste Balance:</div>
+                            
+                            <!-- Acidity -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Acidity (Tingkat Keasaman Segar)</span>
+                                    <span id="beanAcidityVal" class="text-breeze-700">4 / 5 (Crisp Winey)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-breeze-100 rounded-full overflow-hidden">
+                                    <div id="beanAcidityBar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 80%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Body -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Body (Ketebalan di Mulut)</span>
+                                    <span id="beanBodyVal" class="text-breeze-700">3.5 / 5 (Medium Silky)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-breeze-100 rounded-full overflow-hidden">
+                                    <div id="beanBodyBar" class="h-full bg-breeze-600 rounded-full transition-all duration-500" style="width: 70%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Sweetness -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Sweetness (Manis Alami)</span>
+                                    <span id="beanSweetnessVal" class="text-breeze-700">4.5 / 5 (Honeyed)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-breeze-100 rounded-full overflow-hidden">
+                                    <div id="beanSweetnessBar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-4 flex flex-col sm:flex-row items-center gap-3">
+                            <a id="beanWhatsAppOrderBtn" 
+                               href="https://wa.me/6289528935587?text=Halo%20Breeze%20Roastery,%20saya%20tertarik%20membeli%20biji%20kopi%20Aceh%20Gayo%20Wine%20(250g)" 
+                               target="_blank" 
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-breeze-700 hover:bg-breeze-800 text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-xl shadow-md transition-all hover:scale-105">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span>Beli Biji Kopi Sangrai (Whole Beans)</span>
+                            </a>
+                            <span class="text-xs text-gray-500 font-medium">Tersedia kemasan 200g, 500g, & 1kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE 4-STEP ROASTING MASTERY -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-flex items-center gap-1.5 text-breeze-600 text-xs font-bold uppercase tracking-widest bg-breeze-100 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                    <span>The Roastery Craft</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Seni & Sains di Balik Mesin Sangrai
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    Setiap cangkir kopi yang nikmat adalah hasil perpaduan sains kurva temperatur yang ketat dan intuisi sensori indra manusia.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-breeze-50 border border-breeze-200/80 rounded-3xl p-6 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-breeze-200/80 text-breeze-800 flex items-center justify-center font-serif font-bold text-lg mb-6 group-hover:scale-110 transition-transform">
+                            01
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Seleksi Biji Hijau (*Green Beans*)</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                            Penyortiran manual biji mentah untuk membuang cacat (*defect*), serta pengukuran kadar air (*moisture content*) dengan instrumen presisi di batas ideal 10–12%.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-breeze-200/60 flex items-center gap-2 text-xs font-semibold text-breeze-700">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        <span>Zero Primary Defect</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-breeze-50 border border-breeze-200/80 rounded-3xl p-6 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-breeze-200/80 text-breeze-800 flex items-center justify-center font-serif font-bold text-lg mb-6 group-hover:scale-110 transition-transform">
+                            02
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Drum Roasting Presisi</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                            Disangrai menggunakan drum roaster modern dengan pemantauan kurva *Rate of Rise (RoR)* per detik, memastikan karamelisasi gula alami terjadi tanpa gosong.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-breeze-200/60 flex items-center gap-2 text-xs font-semibold text-breeze-700">
+                        <i data-lucide="activity" class="w-4 h-4"></i>
+                        <span>Digital Thermal Tracking</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-breeze-50 border border-breeze-200/80 rounded-3xl p-6 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-breeze-200/80 text-breeze-800 flex items-center justify-center font-serif font-bold text-lg mb-6 group-hover:scale-110 transition-transform">
+                            03
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Uji Sensori (*SCA Cupping*)</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                            Setiap batch sangrai dicicipi (*cupping*) oleh Q-Grader bersertifikat untuk menilai keasaman, aroma, rasa manis, serta konsistensi profil sebelum dilepas ke bar.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-breeze-200/60 flex items-center gap-2 text-xs font-semibold text-breeze-700">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>SCA Protocol Certified</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-breeze-50 border border-breeze-200/80 rounded-3xl p-6 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-breeze-200/80 text-breeze-800 flex items-center justify-center font-serif font-bold text-lg mb-6 group-hover:scale-110 transition-transform">
+                            04
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Degassing & Kemasan Berkatup</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                            Biji diistirahatkan (*resting*) selama 7–10 hari dalam kantong khusus berkatup satu arah (*one-way degassing valve*) agar pelepasan gas CO₂ sempurna sebelum diseduh.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-breeze-200/60 flex items-center gap-2 text-xs font-semibold text-breeze-700">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Peak Flavor Preserved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE CRAFTSPEOPLE (TEAM PROFILES) -->
+    <section class="py-24 bg-breeze-100/50 border-t border-breeze-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-flex items-center gap-1.5 text-breeze-700 text-xs font-bold uppercase tracking-widest bg-breeze-200/70 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                    <span>The Faces Behind Breeze</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Para Peracik di Balik Meja Bar
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    Kombinasi keahlian teknis roaster, barista berjiwa hangat, dan pastry chef yang penuh dedikasi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Person 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-breeze-200/80 transition-all duration-300 group">
+                    <div class="relative h-72 overflow-hidden bg-breeze-200">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Arga Pratama" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-3 left-3 bg-espresso/80 backdrop-blur-md text-breeze-100 text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Licensed Q-Grader
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-espresso">Arga Pratama</h3>
+                            <p class="text-xs font-bold text-breeze-600 uppercase tracking-wider">Head Roaster & Co-Founder</p>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed italic">
+                            "Bagi saya, setiap butir kopi membawa cerita tanah tempat ia ditanam. Tugas saya di mesin sangrai hanyalah memastikan cerita itu terdengar jernih di lidah penikmatnya."
+                        </p>
+                        <div class="pt-3 border-t border-breeze-100 flex items-center gap-4 text-xs text-gray-500 font-medium">
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-breeze-500"></i> 8 Tahun Pengalaman</span>
+                            <span class="flex items-center gap-1"><i data-lucide="coffee" class="w-3.5 h-3.5 text-breeze-500"></i> Manual Roasting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Person 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-breeze-200/80 transition-all duration-300 group">
+                    <div class="relative h-72 overflow-hidden bg-breeze-200">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Sarah Nabilah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-3 left-3 bg-espresso/80 backdrop-blur-md text-breeze-100 text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Latte Art Champion
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-espresso">Sarah Nabilah</h3>
+                            <p class="text-xs font-bold text-breeze-600 uppercase tracking-wider">Head Barista & Sensory Lead</p>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed italic">
+                            "Menyeduh kopi adalah percakapan hangat tanpa kata. Setiap gram air dan detik ekstraksi kami jaga demi kebahagiaan yang Anda rasakan di cangkir pertama."
+                        </p>
+                        <div class="pt-3 border-t border-breeze-100 flex items-center gap-4 text-xs text-gray-500 font-medium">
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-breeze-500"></i> 6 Tahun Pengalaman</span>
+                            <span class="flex items-center gap-1"><i data-lucide="droplet" class="w-3.5 h-3.5 text-breeze-500"></i> V60 & Espresso</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Person 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-breeze-200/80 transition-all duration-300 group">
+                    <div class="relative h-72 overflow-hidden bg-breeze-200">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80" alt="Kevin Aditya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-3 left-3 bg-espresso/80 backdrop-blur-md text-breeze-100 text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                            French Pastry Artisan
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-espresso">Kevin Aditya</h3>
+                            <p class="text-xs font-bold text-breeze-600 uppercase tracking-wider">Executive Pastry Chef</p>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed italic">
+                            "Kopi yang istimewa berhak ditemani croissant yang bermentega gurih, renyah di luar, dan berongga sarang lebah sempurna di dalamnya."
+                        </p>
+                        <div class="pt-3 border-t border-breeze-100 flex items-center gap-4 text-xs text-gray-500 font-medium">
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-breeze-500"></i> 7 Tahun Pengalaman</span>
+                            <span class="flex items-center gap-1"><i data-lucide="wheat" class="w-3.5 h-3.5 text-breeze-500"></i> French Sourdough</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: OUR SPACES & FACILITIES -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-flex items-center gap-1.5 text-breeze-600 text-xs font-bold uppercase tracking-widest bg-breeze-100 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="layout" class="w-3.5 h-3.5"></i>
+                    <span>Designed for Comfort</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso mb-4">
+                    Ruang Nyaman untuk Setiap Momen Anda
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    Baik Anda datang untuk fokus menyelesaikan pekerjaan, mengobrol intim bersama sahabat, atau mengadakan rapat bisnis tertutup, kami menyediakan zona yang tepat:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Space 1 -->
+                <div class="bg-breeze-50 rounded-3xl overflow-hidden border border-breeze-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-1/2 h-64 sm:h-auto relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1666803277501-a5ab976915f5?auto=format&fit=crop&w=800&q=80" alt="Outdoor Deck" class="w-full h-full object-cover">
+                    </div>
+                    <div class="sm:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-breeze-600 uppercase tracking-wider">Area Terbuka</span>
+                            <h3 class="font-serif text-2xl font-bold text-espresso mt-1 mb-2">Outdoor Pine Garden</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                                Dikelilingi tanaman hijau dan desau angin sejuk perbukitan. Tempat ideal untuk melepas penat dan bersantai santai saat sore hari.
+                            </p>
+                        </div>
+                        <ul class="text-xs text-gray-500 space-y-1.5">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Ramah Hewan Peliharaan (*Pet-friendly*)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Area Khusus Merokok (*Smoking Area*)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Space 2 -->
+                <div class="bg-breeze-50 rounded-3xl overflow-hidden border border-breeze-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-1/2 h-64 sm:h-auto relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=800&q=80" alt="Co-working space" class="w-full h-full object-cover">
+                    </div>
+                    <div class="sm:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-breeze-600 uppercase tracking-wider">Area Kerja & Belajar</span>
+                            <h3 class="font-serif text-2xl font-bold text-espresso mt-1 mb-2">Silent Co-working Corner</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                                Dirancang khusus untuk para pekerja lepas, mahasiswa, dan pemikir yang butuh ketenangan serta konsentrasi penuh.
+                            </p>
+                        </div>
+                        <ul class="text-xs text-gray-500 space-y-1.5">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Wi-Fi Berkecepatan 100 Mbps</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Stopkontak di Setiap Meja Duduk</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Space 3 -->
+                <div class="bg-breeze-50 rounded-3xl overflow-hidden border border-breeze-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-1/2 h-64 sm:h-auto relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80" alt="Slow Bar" class="w-full h-full object-cover">
+                    </div>
+                    <div class="sm:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-breeze-600 uppercase tracking-wider">Eksplorasi Rasa</span>
+                            <h3 class="font-serif text-2xl font-bold text-espresso mt-1 mb-2">Interactive Slow Bar</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                                Duduk langsung berhadapan dengan barista kami. Pilih biji kopi single origin harian dan saksikan ekstraksi manual V60 atau Aeropress secara personal.
+                            </p>
+                        </div>
+                        <ul class="text-xs text-gray-500 space-y-1.5">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Konsultasi Biji Kopi Gratis</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Pilihan Metode Seduh Manual Lengkap</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Space 4 -->
+                <div class="bg-breeze-50 rounded-3xl overflow-hidden border border-breeze-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-1/2 h-64 sm:h-auto relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Private VIP Room" class="w-full h-full object-cover">
+                    </div>
+                    <div class="sm:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-breeze-600 uppercase tracking-wider">Rapat & Komunitas</span>
+                            <h3 class="font-serif text-2xl font-bold text-espresso mt-1 mb-2">VIP Meeting Suite</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                                Ruang privat berkapasitas 8–12 orang dengan pendingin ruangan ganda dan privasi maksimal untuk rapat formal atau perayaan intim keluarga.
+                            </p>
+                        </div>
+                        <ul class="text-xs text-gray-500 space-y-1.5">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Smart TV 55 Inch untuk Presentasi</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Peredam Suara Akustik Terpadu</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: SUSTAINABILITY & COMMUNITY -->
+    <section class="py-20 bg-espresso text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="text-breeze-300 text-xs font-bold uppercase tracking-widest block mb-2">Peduli Lingkungan & Alam</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4">Komitmen Keberlanjutan Kami</h2>
+                <p class="text-breeze-200/80 text-sm sm:text-base leading-relaxed">
+                    Kopi terbaik hanya dapat tumbuh di bumi yang sehat. Kami mengambil langkah nyata untuk mengurangi jejak karbon kafe kami setiap hari.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:bg-white/10 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="coffee" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Diskon Tumbler Sendiri</h3>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Dapatkan potongan langsung Rp 5.000 untuk setiap pembelian minuman apa pun bila Anda membawa tumbler atau tempat minum pribadi.
+                    </p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:bg-white/10 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Ampas Kopi untuk Kompos</h3>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Ampas kopi espresso sisa seduhan dikemas rapi dan dapat diambil secara gratis oleh warga sekitar untuk pupuk tanaman hias dan kebun sayur.
+                    </p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:bg-white/10 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="recycle" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Kemasan Biodegradable</h3>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Sedotan kami terbuat dari sari pati singkong lokal (*cassava straw*) dan kemasan bawa pulang (*takeaway*) 100% mudah terurai secara alami.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: CALL TO ACTION BANNER -->
+    <section class="py-20 bg-breeze-200/60 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mb-4">
+                Nikmati Suasana Breeze Hari Ini
+            </h2>
+            <p class="text-gray-700 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                Kami siap menyambut Anda dengan aroma kopi nusantara yang menenangkan, pastry hangat yang baru keluar dari oven, dan senyuman tulus.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="menu.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-breeze-700 hover:bg-breeze-800 text-white text-sm font-semibold px-8 py-3.5 rounded-2xl shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Lihat Daftar Menu Lengkap</span>
+                </a>
+                <a href="contact.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-breeze-50 text-espresso border border-breeze-300 text-sm font-semibold px-8 py-3.5 rounded-2xl shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-breeze-600"></i>
+                    <span>Lokasi, Rute &amp; FAQ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-espresso text-breeze-100/90 pt-16 pb-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Col 1: Identity & Story -->
+                <div class="space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-breeze-500/20 border border-breeze-400/30 flex items-center justify-center text-breeze-300">
+                            <i data-lucide="coffee" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-xl tracking-wider text-white">breeze</span>
+                            <span class="text-[9px] uppercase tracking-widest text-breeze-300 font-semibold -mt-1">Cafe & Roastery</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Roastery biji kopi specialty dan kafe berudara sejuk. Menghidangkan momen damai di setiap tegukan kopi artisan dan gigitan pastry hangat.
+                    </p>
+                    <div class="flex items-center gap-3 text-breeze-300">
+                        <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/6289528935587" target="_blank" aria-label="WhatsApp" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-white font-bold text-base">Halaman Kami</h4>
+                    <ul class="text-xs space-y-2.5">
+                        <li><a href="index.html" class="hover:text-breeze-300 transition-colors">Beranda Utama</a></li>
+                        <li><a href="about.html" class="text-breeze-300 font-bold">Tentang &amp; Cerita Roastery</a></li>
+                        <li><a href="menu.html" class="hover:text-breeze-300 transition-colors">Daftar Menu &amp; Harga</a></li>
+                        <li><a href="index.html#video" class="hover:text-breeze-300 transition-colors">Video Roastery</a></li>
+                        <li><a href="contact.html" class="hover:text-breeze-300 transition-colors">Kontak, Rute &amp; FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Operational Info -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-white font-bold text-base">Jam Operasional</h4>
+                    <ul class="text-xs space-y-2 text-breeze-200/80">
+                        <li class="flex justify-between pb-1 border-b border-white/5">
+                            <span>Senin – Jumat:</span>
+                            <span class="font-medium text-white">08:00 – 22:00 WIB</span>
+                        </li>
+                        <li class="flex justify-between pb-1 border-b border-white/5">
+                            <span>Sabtu – Minggu:</span>
+                            <span class="font-medium text-white">07:00 – 23:00 WIB</span>
+                        </li>
+                        <li class="text-[11px] text-breeze-300 pt-1">
+                            *Dapur makanan berat buka hingga 21:00 WIB
+                        </li>
+                    </ul>
+                    <div class="pt-2">
+                        <span class="text-[11px] text-breeze-300/80 block">Alamat Kafe:</span>
+                        <p class="text-xs text-white">Jl. Breeze Highland No. 12, Puncak Sejuk, Jawa Barat</p>
+                    </div>
+                </div>
+
+                <!-- Col 4: Newsletter Subscription -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-white font-bold text-base">Warta Roastery</h4>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Dapatkan kabar rilis biji kopi musiman (*seasonal micro-lot*) dan diskon khusus member.
+                    </p>
+                    <form id="aboutNewsletterForm" class="space-y-2">
+                        <div class="relative">
+                            <input type="email" 
+                                   id="aboutNewsletterEmail" 
+                                   placeholder="Masukkan email Anda..." 
+                                   required
+                                   class="w-full bg-white/10 text-white placeholder-breeze-200/40 text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-breeze-400">
+                        </div>
+                        <button type="submit" class="w-full bg-breeze-500 hover:bg-breeze-600 text-white text-xs font-semibold py-2.5 rounded-xl transition-all shadow-md">
+                            Langganan Warta Kopi
+                        </button>
+                    </form>
+                    <div id="aboutNewsletterFeedback" class="hidden text-xs text-emerald-400 pt-1 font-medium"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Legal Bar -->
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-breeze-200/60">
+                <div>
+                    &copy; <span id="currentYear">2026</span> Breeze Cafe &amp; Roastery. Hak Cipta Dilindungi.
+                </div>
+                <div class="flex flex-wrap items-center gap-6">
+                    <button type="button" id="openPrivacyBtn" class="hover:text-white transition-colors">Kebijakan Privasi</button>
+                    <button type="button" id="openTermsBtn" class="hover:text-white transition-colors">Ketentuan Layanan</button>
+                    <button type="button" id="inlineBackToTopBtn" class="inline-flex items-center gap-1.5 text-breeze-300 hover:text-white font-semibold transition-colors">
+                        <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        <span>Kembali ke Atas</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE PRIVACY POLICY MODAL -->
+    <div id="privacyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-espresso text-white border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button type="button" id="closePrivacyBtn" aria-label="Tutup Kebijakan Privasi" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-center gap-2 text-breeze-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>Kebijakan Privasi</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold mb-4">Perlindungan Data &amp; Privasi Anda</h3>
+            <div class="text-xs sm:text-sm text-breeze-200/80 space-y-3 leading-relaxed">
+                <p>1. <strong>Data Pemesanan:</strong> Informasi nama dan nomor kontak Anda hanya digunakan untuk konfirmasi pesanan biji kopi dan hidangan di Breeze Cafe &amp; Roastery.</p>
+                <p>2. <strong>Kerahasiaan Data:</strong> Kami tidak pernah menjual atau membagikan informasi kontak Anda kepada pihak ketiga.</p>
+                <p>3. <strong>Pertanyaan Privasi:</strong> Jika ada pertanyaan terkait data Anda, hubungi tim kami di <span class="text-white font-medium">hello@breezecafe.id</span>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE TERMS OF SERVICE MODAL -->
+    <div id="termsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-espresso text-white border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button type="button" id="closeTermsBtn" aria-label="Tutup Syarat & Ketentuan" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-center gap-2 text-breeze-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>Syarat &amp; Ketentuan Layanan</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold mb-4">Ketentuan Kunjungan &amp; Biji Kopi</h3>
+            <div class="text-xs sm:text-sm text-breeze-200/80 space-y-3 leading-relaxed">
+                <p>1. <strong>Garansi Kesegaran Biji:</strong> Seluruh biji kopi sangrai kami dikirimkan dengan batas resting optimal (maksimal 21 hari sejak tanggal sangrai / roast date).</p>
+                <p>2. <strong>Fasilitas Co-working:</strong> Pengunjung diperkenankan menggunakan Wi-Fi dan stopkontak secara cuma-cuma dengan tetap menjaga ketertiban bersama.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla JS Scripts for About Page -->
+    <script src="assets/data/menu-data.js"></script>
+    <script src="assets/data/coffeeOrigins.js"></script>
+    <script src="assets/js/coffee-origins-ui.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/about-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Menu & Harga – Breeze Cafe & Roastery</title>
+    <meta name="description" content="Jelajahi menu lengkap Breeze Cafe & Roastery. Kopi single origin, artisan pastry hangat, matcha latte, dan comfort food lezat.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        breeze: {
+                            50: '#faf7f2',
+                            100: '#f4ede2',
+                            200: '#e8dbca',
+                            300: '#d7c2a7',
+                            400: '#c3a382',
+                            500: '#b08864',
+                            600: '#9d7354',
+                            700: '#7e5a43',
+                            800: '#644838',
+                            900: '#4e382d',
+                            950: '#2f2018',
+                        },
+                        espresso: '#1a1412',
+                        crema: '#dfd2c4'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .glass-header {
+            background: rgba(26, 20, 18, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .tab-active {
+            background-color: #7e5a43;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(126, 90, 67, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-breeze-50 text-espresso font-sans antialiased selection:bg-breeze-400 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar (Normal Flow) -->
+    <div class="relative z-20 bg-breeze-900 text-breeze-100 text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 border-b border-white/10">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Pemesanan Online via Keranjang &amp; WhatsApp Buka Setiap Hari (08.00 - 22.00 WIB)</span>
+    </div>
+
+    <!-- Navigation Header (Normal Document Flow) -->
+    <header id="navbar" class="relative z-30 w-full bg-espresso py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="glass-header border border-white/10 rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-2xl">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-breeze-500/20 border border-breeze-400/30 flex items-center justify-center text-breeze-300 group-hover:scale-105 transition-transform">
+                        <i data-lucide="coffee" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl tracking-wider text-white">breeze</span>
+                        <span class="text-[9px] uppercase tracking-widest text-breeze-300 font-semibold -mt-1">Cafe &amp; Roastery</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-breeze-100/90">
+                    <a href="index.html" class="hover:text-breeze-300 transition-colors">HOME</a>
+                    <a href="about.html" class="hover:text-breeze-300 transition-colors">ABOUT</a>
+                    <a href="menu.html" class="text-breeze-300 font-bold border-b-2 border-breeze-400 pb-0.5">MENU</a>
+                    <a href="index.html#video" class="hover:text-breeze-300 transition-colors">VIDEO</a>
+                    <a href="contact.html" class="hover:text-breeze-300 transition-colors">CONTACT &amp; FAQ</a>
+                </div>
+
+                <!-- Right Action -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button type="button" data-open-cart aria-label="Buka Keranjang Belanja" class="relative flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition-all duration-200">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 text-breeze-300"></i>
+                        <span>Keranjang</span>
+                        <span class="cart-badge-count hidden min-w-[20px] h-5 px-1.5 rounded-full bg-breeze-500 text-white text-[10px] font-bold items-center justify-center">0</span>
+                    </button>
+                    <a href="https://wa.me/6289528935587?text=Halo%20Breeze%20Cafe,%20saya%20ingin%20tanya%20menu" 
+                       target="_blank" 
+                       class="flex items-center gap-2 bg-breeze-500 hover:bg-breeze-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>Order WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Actions (Cart + Hamburger) -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button type="button" data-open-cart aria-label="Buka Keranjang Belanja" class="relative text-breeze-200 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span class="cart-badge-count hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-breeze-500 text-white text-[10px] font-bold items-center justify-center">0</span>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="text-breeze-200 hover:text-white p-1.5 focus:outline-none">
+                        <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="closeIcon" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileDrawer" class="hidden md:hidden max-w-7xl mx-auto px-4 mt-2">
+            <div class="glass-header border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-4 text-breeze-100 font-medium text-sm">
+                <a href="index.html" class="py-2 border-b border-white/5 hover:text-breeze-300">HOME</a>
+                <a href="about.html" class="py-2 border-b border-white/5 hover:text-breeze-300">ABOUT</a>
+                <a href="menu.html" class="py-2 border-b border-white/5 text-breeze-300 font-bold">MENU (Aktif)</a>
+                <a href="index.html#video" class="py-2 border-b border-white/5 hover:text-breeze-300">VIDEO ROASTERY</a>
+                <a href="contact.html" class="py-2 border-b border-white/5 hover:text-breeze-300">CONTACT &amp; FAQ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header Banner -->
+    <section class="relative bg-espresso text-white pt-16 pb-20 px-4 overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1445077100181-a33e9ac94db0?auto=format&fit=crop&w=1800&q=80" alt="Background Texture" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-4 py-1 text-xs font-semibold tracking-wider text-breeze-300 mb-4 uppercase">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>Freshly Roasted & Baked Daily</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold mb-4 tracking-tight">
+                Our Handcrafted Menu
+            </h1>
+            <p class="text-breeze-200/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Jelajahi sajian kopi spesialti nusantara, pastry mentega Prancis yang dipanggang segar setiap pagi, serta hidangan santap hangat untuk menemani waktu santai Anda.
+            </p>
+
+            <!-- Search Bar Input -->
+            <div class="max-w-xl mx-auto mt-8 relative">
+                <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input type="text" 
+                       id="searchInput" 
+                       placeholder="Cari menu favoritmu (cth: Latte, Croissant, Truffle, Matcha)..." 
+                       class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white text-espresso placeholder-gray-400 text-sm focus:outline-none focus:ring-4 focus:ring-breeze-500/30 shadow-xl transition-all">
+                <button id="clearSearchBtn" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                    <i data-lucide="x-circle" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content: Category Tabs & Product Grid -->
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        <!-- Interactive Category Filters -->
+        <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto pb-4 mb-4 no-scrollbar">
+            <button class="filter-tab tab-active px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200" data-category="all">
+                Semua Menu (<span id="count-all">18</span>)
+            </button>
+            <button class="filter-tab bg-white text-gray-700 hover:bg-breeze-100 border border-breeze-200/80 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200" data-category="coffee">
+                ☕ Artisan Coffee (<span id="count-coffee">6</span>)
+            </button>
+            <button class="filter-tab bg-white text-gray-700 hover:bg-breeze-100 border border-breeze-200/80 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200" data-category="non-coffee">
+                🍵 Non-Coffee (<span id="count-non-coffee">4</span>)
+            </button>
+            <button class="filter-tab bg-white text-gray-700 hover:bg-breeze-100 border border-breeze-200/80 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200" data-category="pastry">
+                🥐 Pastry &amp; Bakery (<span id="count-pastry">5</span>)
+            </button>
+            <button class="filter-tab bg-white text-gray-700 hover:bg-breeze-100 border border-breeze-200/80 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200" data-category="meals">
+                🍝 Comfort Meals (<span id="count-meals">3</span>)
+            </button>
+        </div>
+
+        <!-- Pagination Status Indicator -->
+        <div class="flex items-center justify-between mb-6 text-xs text-gray-500">
+            <span id="paginationStatusText">Menampilkan 6 dari 18 menu</span>
+            <button type="button" data-open-cart class="inline-flex items-center gap-1.5 text-breeze-800 hover:text-espresso font-bold">
+                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                <span>Buka Keranjang</span>
+                <span class="cart-badge-count hidden min-w-[18px] h-[18px] px-1 rounded-full bg-breeze-700 text-white text-[10px] font-bold items-center justify-center">0</span>
+            </button>
+        </div>
+
+        <!-- Feedback indicator when search filter is active -->
+        <div id="filterStatus" class="hidden mb-6 flex items-center justify-between text-xs text-gray-500 bg-white px-4 py-2.5 rounded-xl border border-breeze-200">
+            <span id="filterStatusText">Menampilkan hasil...</span>
+            <button id="resetFilterBtn" class="text-breeze-700 hover:underline font-semibold">Tampilkan Semua</button>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Rendered dynamically by JavaScript (6 items initially) -->
+        </div>
+
+        <!-- Show More Button Container (Hidden automatically when all items are shown) -->
+        <div id="showMoreWrapper" class="mt-12 text-center hidden">
+            <button type="button" id="showMoreBtn" class="inline-flex items-center gap-2.5 bg-white hover:bg-breeze-700 text-espresso hover:text-white border-2 border-breeze-300 hover:border-breeze-700 font-bold text-xs sm:text-sm px-8 py-4 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span id="showMoreBtnText">Show More (+6 Menu Berikutnya)</span>
+            </button>
+        </div>
+
+        <!-- Empty State (When search returns nothing) -->
+        <div id="emptyState" class="hidden text-center py-20">
+            <div class="w-16 h-16 rounded-full bg-breeze-100 text-breeze-700 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-espresso mb-2">Menu Tidak Ditemukan</h3>
+            <p class="text-gray-500 text-sm max-w-sm mx-auto mb-6">Maaf, menu dengan kata kunci tersebut belum tersedia. Coba cari kata kunci lain seperti Latte, Croissant, atau Pasta.</p>
+            <button onclick="resetSearch()" class="bg-breeze-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl">
+                Reset Pencarian
+            </button>
+        </div>
+    </main>
+
+    <!-- INTERACTIVE DETAIL MODAL DIALOG -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-breeze-200 transform transition-all duration-300 scale-95 flex flex-col" id="modalCard">
+            <!-- Modal Header with Image -->
+            <div class="relative h-64 sm:h-72 w-full overflow-hidden shrink-0">
+                <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
+                <button id="closeModalBtn" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div id="modalBadgeContainer" class="absolute bottom-4 left-4">
+                    <!-- Badge inserted here -->
+                </div>
+            </div>
+
+            <!-- Modal Content Details -->
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-4 mb-2">
+                        <h3 id="modalTitle" class="font-serif font-bold text-2xl sm:text-3xl text-espresso"></h3>
+                        <span id="modalPrice" class="font-bold text-xl text-breeze-800 shrink-0"></span>
+                    </div>
+
+                    <p id="modalCategory" class="text-xs uppercase tracking-wider font-semibold text-breeze-600 mb-4"></p>
+
+                    <div class="border-t border-b border-breeze-100 py-4 my-4 space-y-3">
+                        <p id="modalFullDesc" class="text-gray-600 text-sm leading-relaxed"></p>
+
+                        <!-- Flavor Notes Tags -->
+                        <div>
+                            <span class="text-xs font-bold text-espresso uppercase tracking-wider block mb-2">Catatan Citarasa (Flavor Profile):</span>
+                            <div id="modalFlavorNotes" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Temperature & Caffeine info -->
+                        <div class="grid grid-cols-2 gap-4 pt-2 text-xs text-gray-500">
+                            <div>
+                                <span class="block font-semibold text-espresso">Penyajian:</span>
+                                <span id="modalTemp"></span>
+                            </div>
+                            <div>
+                                <span class="block font-semibold text-espresso">Level Kafein:</span>
+                                <span id="modalCaffeine"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 pt-4">
+                    <button type="button" id="modalAddCartBtn" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-breeze-700 hover:bg-breeze-800 text-white font-semibold text-sm py-3.5 px-6 rounded-xl shadow-lg transition-transform hover:scale-102">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                    <a id="modalWhatsAppBtn" href="#" target="_blank" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-3.5 px-6 rounded-xl shadow-lg transition-transform hover:scale-102">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Pesan via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-breeze-200 pt-16 pb-12 border-t border-white/5 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-breeze-500/20 text-breeze-300 flex items-center justify-center">
+                            <i data-lucide="coffee" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-white">breeze</span>
+                    </div>
+                    <p class="text-xs text-breeze-200/70 leading-relaxed">
+                        Breeze Cafe & Roastery menyajikan pengalaman santai minum kopi dengan citarasa tinggi di tengah atmosfer alam pegunungan yang menenangkan.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="text-xs space-y-2.5 text-breeze-200/80">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="menu.html" class="text-breeze-300 font-bold">Menu &amp; Pastry</a></li>
+                        <li><a href="index.html#video" class="hover:text-white transition-colors">Video Roastery</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Kontak, Rute &amp; FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4">Opening Hours</h4>
+                    <p class="text-xs text-breeze-200/80 leading-relaxed mb-2">Setiap Hari: 08:00 – 22:00 WIB</p>
+                    <p class="text-xs text-breeze-200/80 leading-relaxed">Khusus Akhir Pekan buka mulai 07:00 WIB.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-4">Customer Care</h4>
+                    <p class="text-xs text-breeze-200/80 mb-3">Pertanyaan alergen atau pemesanan skala besar (gathering):</p>
+                    <a href="https://wa.me/6289528935587" target="_blank" class="inline-flex items-center gap-2 text-xs font-semibold text-breeze-300 hover:text-white">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        <span>+62 895-2893-5587</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-breeze-200/60 gap-4">
+                <p>© 2026 Breeze Cafe &amp; Roastery. All rights reserved.</p>
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="index.html#location" class="hover:text-white transition-colors">Lokasi Kafe</a>
+                    <a href="contact.html" class="hover:text-white transition-colors">Bantuan &amp; FAQ</a>
+                    <button type="button" id="inlineBackToTopBtn" class="inline-flex items-center gap-1.5 text-breeze-300 hover:text-white font-semibold transition-colors">
+                        <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        <span>Kembali ke Atas</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load Data, Cart, and Menu Logic -->
+    <script src="assets/data/menu-data.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        const ITEMS_PER_PAGE = 6;
+
+        // State variables
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let visibleCount = ITEMS_PER_PAGE;
+        let activeModalItemId = null;
+
+        // DOM elements
+        const menuGrid = document.getElementById('menuGrid');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const filterStatus = document.getElementById('filterStatus');
+        const filterStatusText = document.getElementById('filterStatusText');
+        const resetFilterBtn = document.getElementById('resetFilterBtn');
+        const showMoreWrapper = document.getElementById('showMoreWrapper');
+        const showMoreBtn = document.getElementById('showMoreBtn');
+        const showMoreBtnText = document.getElementById('showMoreBtnText');
+        const paginationStatusText = document.getElementById('paginationStatusText');
+
+        // Modal elements
+        const detailModal = document.getElementById('detailModal');
+        const modalCard = document.getElementById('modalCard');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalFullDesc = document.getElementById('modalFullDesc');
+        const modalFlavorNotes = document.getElementById('modalFlavorNotes');
+        const modalTemp = document.getElementById('modalTemp');
+        const modalCaffeine = document.getElementById('modalCaffeine');
+        const modalBadgeContainer = document.getElementById('modalBadgeContainer');
+        const modalWhatsAppBtn = document.getElementById('modalWhatsAppBtn');
+        const modalAddCartBtn = document.getElementById('modalAddCartBtn');
+
+        // Format Currency Helper
+        function formatIDR(amount) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+        }
+
+        // Update Category Tab Counts Dynamically
+        function updateCategoryCounts() {
+            const countAll = MENU_DATA.length;
+            const countCoffee = MENU_DATA.filter(i => i.category === 'coffee').length;
+            const countNonCoffee = MENU_DATA.filter(i => i.category === 'non-coffee').length;
+            const countPastry = MENU_DATA.filter(i => i.category === 'pastry').length;
+            const countMeals = MENU_DATA.filter(i => i.category === 'meals').length;
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            setTxt('count-all', countAll);
+            setTxt('count-coffee', countCoffee);
+            setTxt('count-non-coffee', countNonCoffee);
+            setTxt('count-pastry', countPastry);
+            setTxt('count-meals', countMeals);
+        }
+
+        // Render Menu Cards (6 per page + Show More)
+        function renderMenu() {
+            const filtered = MENU_DATA.filter(item => {
+                const matchCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                    item.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    item.details.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                menuGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                showMoreWrapper.classList.add('hidden');
+                if (paginationStatusText) paginationStatusText.innerText = 'Menampilkan 0 dari 0 menu';
+            } else {
+                emptyState.classList.add('hidden');
+                const itemsToShow = filtered.slice(0, visibleCount);
+
+                menuGrid.innerHTML = itemsToShow.map(item => `
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-breeze-200/60 transition-all duration-300 flex flex-col group">
+                        <!-- Image Container -->
+                        <div class="relative h-60 overflow-hidden bg-breeze-100">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${item.badge ? `
+                                <div class="absolute top-4 left-4 bg-espresso/80 backdrop-blur-md text-breeze-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                                    ${item.badge}
+                                </div>
+                            ` : ''}
+                            <div class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md text-espresso text-xs font-bold px-2.5 py-1 rounded-lg">
+                                ${item.temperature}
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <h3 class="font-serif font-bold text-xl text-espresso group-hover:text-breeze-700 transition-colors">
+                                        ${item.name}
+                                    </h3>
+                                </div>
+                                <span class="font-bold text-base text-breeze-800 block mb-3">
+                                    ${formatIDR(item.price)}
+                                </span>
+                                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2">
+                                    ${item.shortDesc}
+                                </p>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="pt-4 border-t border-breeze-100 flex items-center justify-between gap-2">
+                                <button type="button" onclick="openDetailModal('${item.id}')" class="text-xs font-semibold text-breeze-700 hover:text-breeze-900 flex items-center gap-1.5 py-1.5">
+                                    <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                                    <span>Detail Resep</span>
+                                </button>
+                                <button type="button" 
+                                        data-add-to-cart="${item.id}" 
+                                        class="inline-flex items-center gap-1.5 bg-breeze-600 hover:bg-breeze-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-all hover:scale-105">
+                                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                    <span class="add-cart-label">+ Keranjang</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                if (paginationStatusText) {
+                    paginationStatusText.innerText = `Menampilkan ${itemsToShow.length} dari ${filtered.length} menu`;
+                }
+
+                // Show/hide Show More button
+                const remaining = filtered.length - itemsToShow.length;
+                if (remaining > 0) {
+                    const nextBatch = Math.min(ITEMS_PER_PAGE, remaining);
+                    showMoreBtnText.innerText = `Show More (+${nextBatch} Menu Berikutnya)`;
+                    showMoreWrapper.classList.remove('hidden');
+                } else {
+                    showMoreWrapper.classList.add('hidden');
+                }
+
+                lucide.createIcons();
+            }
+
+            // Update status bar
+            if (searchQuery || currentCategory !== 'all') {
+                filterStatus.classList.remove('hidden');
+                let catName = currentCategory === 'all' ? 'Semua Kategori' : currentCategory.toUpperCase();
+                filterStatusText.innerText = `Menampilkan ${filtered.length} menu untuk ${catName} ${searchQuery ? `dengan kata kunci "${searchQuery}"` : ''}`;
+            } else {
+                filterStatus.classList.add('hidden');
+            }
+        }
+
+        // Show More Button Click
+        showMoreBtn.addEventListener('click', () => {
+            visibleCount += ITEMS_PER_PAGE;
+            renderMenu();
+        });
+
+        // Tab Switching Logic (reset pagination to 6)
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterTabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.classList.add('bg-white', 'text-gray-700', 'border', 'border-breeze-200/80');
+                });
+                tab.classList.add('tab-active');
+                tab.classList.remove('bg-white', 'text-gray-700', 'border');
+
+                currentCategory = tab.getAttribute('data-category');
+                visibleCount = ITEMS_PER_PAGE;
+                renderMenu();
+            });
+        });
+
+        // Search Input Handling (reset pagination to 6)
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            visibleCount = ITEMS_PER_PAGE;
+            if (searchQuery.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderMenu();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            visibleCount = ITEMS_PER_PAGE;
+            clearSearchBtn.classList.add('hidden');
+            renderMenu();
+        });
+
+        function resetSearch() {
+            searchInput.value = '';
+            searchQuery = '';
+            currentCategory = 'all';
+            visibleCount = ITEMS_PER_PAGE;
+            clearSearchBtn.classList.add('hidden');
+            filterTabs.forEach(t => {
+                if (t.getAttribute('data-category') === 'all') {
+                    t.classList.add('tab-active');
+                    t.classList.remove('bg-white', 'text-gray-700', 'border');
+                } else {
+                    t.classList.remove('tab-active');
+                    t.classList.add('bg-white', 'text-gray-700', 'border', 'border-breeze-200/80');
+                }
+            });
+            renderMenu();
+        }
+
+        resetFilterBtn.addEventListener('click', resetSearch);
+
+        // Open Modal Logic
+        function openDetailModal(id) {
+            const item = MENU_DATA.find(m => m.id === id);
+            if (!item) return;
+
+            activeModalItemId = item.id;
+            modalImg.src = item.image;
+            modalImg.alt = item.name;
+            modalTitle.innerText = item.name;
+            modalPrice.innerText = formatIDR(item.price);
+            modalCategory.innerText = `Kategori: ${item.category}`;
+            modalFullDesc.innerText = item.details;
+            modalTemp.innerText = item.temperature;
+            modalCaffeine.innerText = item.caffeine;
+
+            if (item.badge) {
+                modalBadgeContainer.innerHTML = `<span class="bg-espresso/80 backdrop-blur-md text-breeze-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">${item.badge}</span>`;
+            } else {
+                modalBadgeContainer.innerHTML = '';
+            }
+
+            modalFlavorNotes.innerHTML = item.flavorNotes.map(n => `
+                <span class="inline-block bg-breeze-100 text-breeze-800 text-xs font-semibold px-2.5 py-1 rounded-lg">
+                    • ${n}
+                </span>
+            `).join('');
+
+            modalWhatsAppBtn.href = `https://wa.me/6289528935587?text=Halo%20Breeze%20Cafe,%20saya%20ingin%20memesan%20${encodeURIComponent(item.name)}%20(${formatIDR(item.price)})`;
+
+            detailModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                modalCard.classList.remove('scale-95');
+                modalCard.classList.add('scale-100');
+            }, 10);
+            lucide.createIcons();
+        }
+
+        modalAddCartBtn.addEventListener('click', () => {
+            if (activeModalItemId && window.BreezeCart) {
+                window.BreezeCart.addItem(activeModalItemId, 1);
+                const span = modalAddCartBtn.querySelector('span');
+                if (span) {
+                    const orig = span.innerText;
+                    span.innerText = '✓ Ditambahkan ke Keranjang!';
+                    setTimeout(() => { span.innerText = orig; }, 1200);
+                }
+            }
+        });
+
+        // Close Modal
+        closeModalBtn.addEventListener('click', closeModal);
+        detailModal.addEventListener('click', (e) => {
+            if (e.target === detailModal) closeModal();
+        });
+
+        function closeModal() {
+            modalCard.classList.remove('scale-100');
+            modalCard.classList.add('scale-95');
+            setTimeout(() => {
+                detailModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 150);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileDrawer.classList.contains('hidden');
+            if (isHidden) {
+                mobileDrawer.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileDrawer.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // Inline Back to Top
+        const inlineBackToTopBtn = document.getElementById('inlineBackToTopBtn');
+        if (inlineBackToTopBtn) {
+            inlineBackToTopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.BreezeCart) window.BreezeCart.init();
+            updateCategoryCounts();
+            renderMenu();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
